@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; }
+        .logout-btn { padding: 10px 20px; background: #f44336; color: white; text-decoration: none; border-radius: 5px; }
+        .logout-btn:hover { background: #da190b; }
+        .welcome { background: #e3f2fd; padding: 20px; margin: 20px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Home Page</h2>
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </div>
+    <div class="welcome">
+        <h3>Welcome, {{ user.username }}!</h3>
+        <p>You are successfully logged in.</p>
+    </div>
+</body>
+</html>
