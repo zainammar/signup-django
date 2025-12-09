@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        input, textarea, select { width: 100%; padding: 8px; margin: 5px 0 15px 0; border: 1px solid #ddd; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 4px; font-size: 16px; }
+        button:hover { background: #45a049; }
+        .btn-back { padding: 10px 20px; background: #2196F3; color: white; text-decoration: none; border-radius: 5px; }
+        .btn-back:hover { background: #0b7dda; }
+        .messages { padding: 10px; margin: 10px 0; background: #d4edda; border: 1px solid #c3e6cb; border-radius: 4px; }
+        label { font-weight: bold; color: #555; }
+        .form-section { background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Edit Profile</h2>
+        <a href="{% url 'profile' %}" class="btn-back">Back to Profile</a>
+    </div>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-section">
+            <h3>User Information</h3>
+            {{ u_form.as_p }}
+        </div>
+        
+        <div class="form-section">
+            <h3>Profile Details</h3>
+            {{ p_form.as_p }}
+        </div>
+        
+        <button type="submit">Update Profile</button>
+    </form>
+</body>
+</html>
