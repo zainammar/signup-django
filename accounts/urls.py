@@ -1,13 +1,3 @@
-# from django.urls import path
-# from . import views
-
-# urlpatterns = [
-#     path('', views.home, name='home'),
-#     path('signup/', views.signup, name='signup'),
-#     path('login/', views.login_view, name='login'),
-#     path('logout/', views.logout_view, name='logout'),
-# ]
-
 from django.urls import path
 from django.contrib.auth import views as auth_views
 from . import views
@@ -17,8 +7,18 @@ urlpatterns = [
     path('signup/', views.signup, name='signup'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
+    
+    # Profile URLs - IMPORTANT: specific paths before dynamic ones
     path('profile/', views.profile, name='profile'),
     path('profile/edit/', views.profile_edit, name='profile_edit'),
+    path('users/', views.user_list, name='user_list'),
+    path('user/<str:username>/', views.view_user_profile, name='view_user_profile'),
+    
+    # Change Password
+    path('change-password/', views.change_password, name='change_password'),
+    
+    # Delete Account
+    path('delete-account/', views.delete_account, name='delete_account'),
     
     # Password Reset URLs
     path('password-reset/', 
