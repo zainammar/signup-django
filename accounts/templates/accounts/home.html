@@ -22,9 +22,13 @@
     <div class="header">
         <h2>Home Page</h2>
         <div class="nav-buttons">
-            <a href="{% url 'user_list' %}" class="btn btn-success">Browse Users</a>
+            <a href="{% url 'user_list' %}" class="btn btn-primary">Browse Users</a>
             <a href="{% url 'profile' %}" class="btn btn-primary">My Profile</a>
+            <a href="{% url 'course_list' %} " class="btn btn-success">Courses</a>
             <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+        
+
+
         </div>
     </div>
     <div class="welcome">
